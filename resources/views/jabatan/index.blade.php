@@ -1,0 +1,61 @@
+@extends('adminlte::page')
+
+@section('title', 'Data Jabatan')
+
+@section('content_header')
+    <h1 class="m-0 text-dark">Data Jabatan</h1>
+@stop
+
+@section('content')
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><strong>Table Data Jabatan</strong></h2>
+                    <a href="{{ route('jabatan.create') }}" class="btn btn-primary btn-md float-right"> Tambah Jabatan</a>
+                </div>
+                <div class="card-body">
+                    <x-adminlte-datatable 
+                        id="jabatanTable" 
+                        :heads="['NO.', 'NAMA JABATAN', 'GAPOK JABATAN', 'TUNJANGAN JABATAN', 'UANG MAKAN PERHARI', 'AKSI']"
+                        :config="[
+                            'pageLength' => 10,
+                            'language' => [
+                                'url' => '//cdn.datatables.net/plug-ins/1.10.19/i18n/Indonesian.json'
+                            ],
+                            'order' => [[0, 'asc']],
+                            'columnDefs' => [
+                                ['orderable' => false, 'targets' => [5]],
+                                ['className' => 'text-center', 'targets' => [5]]
+                            ]
+                        ]"
+                        bordered
+                        striped
+                        hoverable
+                        with-buttons>
+                        @php
+                            $no = 1;
+                        @endphp
+                        @foreach ($jabatan as $jab)
+                            <tr>
+                                <td>{{ $no++ }}</td>
+                                <td>{{ $jab->nama_jabatan }}</td>
+                                <td>Rp {{ number_format($jab->gapok_jabatan, 0, ',', '.') }}</td>
+                                <td>Rp {{ number_format($jab->tunjangan_jabatan, 0, ',', '.') }}</td>
+                                <td>Rp {{ number_format($jab->uang_makan_perhari, 0, ',', '.') }}</td>
+                                <td>
+                                    <form action="{{ route('jabatan.destroy', $jab->id) }}" method="post" style="display: inline;">
+                                        @method('DELETE')
+                                        @csrf
+                                        <a href="{{ route('jabatan.edit', $jab->id) }}" class="btn btn-md btn-warning">EDIT</a>
+                                        <button type="submit" class="btn btn-md btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">HAPUS</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </x-adminlte-datatable>
+                </div>
+            </div>
+        </div>
+    </div>
+@stop
