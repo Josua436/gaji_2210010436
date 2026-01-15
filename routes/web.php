@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\JabatanController;
+use App\Http\Controllers\JabatanKaryawanController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,6 +18,7 @@ use App\Http\Controllers\JabatanController;
 Route::group(['prefix' => 'admin','middleware' => ['auth']], function(){
 Route::resource('pengguna', UserController::class);
 Route::resource('jabatan', JabatanController::class);
+Route::resource('jabatan-karyawan', JabatanKaryawanController::class);
 });
 
 Route::get('/', function () {
